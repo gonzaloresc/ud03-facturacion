@@ -65,3 +65,46 @@ pintarFicha("#ficha-principal", `Factura ${facturaReparacion.numero}`, {
   "Precio por hora": facturaReparacion.precioHora +" "+ configuracion.moneda.codigo,
   Importe: importe +" "+ configuracion.moneda.codigo
 });
+
+
+// 1.2
+
+// asignar a otra variable (es el mismo objeto)
+const alias = facturaReparacion;
+console.log(alias===facturaReparacion); // true
+
+// copia superficial
+const copiaSuperficial = {...facturaReparacion, numero: "F-2026-0001" };
+console.log(copiaSuperficial===facturaReparacion); // false, son objetos distintos
+console.log(copiaSuperficial.cliente===facturaReparacion.cliente); // true, los objetos de dentro son los mismos
+
+// Crear duplicado
+const duplicado = structuredClone(facturaReparacion);
+
+duplicado.numero = "F-2026-0002";
+duplicado.horas = 1;
+duplicado.cliente.email = "lucia.martin@example.com";
+
+console.log(duplicado.cliente.email); // lucia.martin@example.com
+console.log(duplicado.cliente === facturaReparacion.cliente); // false
+
+duplicado.kilometros = 240;
+const importeDuplicado = duplicado.horas * duplicado.precioHora;
+
+pintarFicha("#oferta", `Factura ${duplicado.numero}`, {
+  Fecha: duplicado.fecha,
+  Cliente: duplicado.cliente.nombre,
+  NIF: duplicado.cliente.nif,
+  Matricula: duplicado.vehiculo.matricula,
+  Concepto: duplicado.concepto,
+  Unidades: duplicado.horas,
+  "Precio por hora": duplicado.precioHora +" "+ configuracion.moneda.codigo,
+  Importe: importeDuplicado +" "+ configuracion.moneda.codigo
+});
+
+// La copia con ... solo crea un objeto nuevo pero los objetos que tiene dentro siguen siendo los anteriores
+// Lo que necesitamos es que cada objeto que tiene dentro sea un objeto independiente
+
+
+
+
